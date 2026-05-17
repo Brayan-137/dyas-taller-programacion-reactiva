@@ -2,6 +2,11 @@
 
 Implementación del taller sobre operadores de programación reactiva usando **RxJava 2** y **Reactor**, con un ejemplo propio de buscador con debounce.
 
+> **Equipo:**
+> - Brayan Presiga Sepulveda - 0000301424
+> - Juan David Sanchez Roldan - 0000340321
+> - Yuly Dayana Rodríguez Salcedo - 0000305314
+
 ---
 
 ## Estructura del proyecto
