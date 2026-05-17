@@ -1,17 +1,11 @@
 package com.workshop;
 
-import com.workshop.Examples.RxJava.FilterOperatorExample;
-import com.workshop.Examples.RxJava.FlatMapOperatorExample;
-import com.workshop.Examples.RxJava.MapOperatorExample;
-import com.workshop.Examples.RxJava.MergeOperatorExample;
-import com.workshop.Examples.RxJava.ZipOperatorExample;
-
 import com.workshop.Examples.MyCustomExample;
 
 public class main {
     public static void main(String[] args) {
-        executeRxJavaExamples(); // Uncomment this line to run RxJava examples
-        // executeReactorExamples(); // Uncomment this line to run Reactor examples
+        // executeRxJavaExamples(); // Uncomment this line to run RxJava examples
+        executeReactorExamples(); // Uncomment this line to run Reactor examples
         // executeMyCustomExample(); // Uncomment this line to run my custom example
     }
 
@@ -19,23 +13,38 @@ public class main {
         System.out.println("Executing RxJava examples...");
 
         System.out.println("\n--- Filter Operator Example ---");
-        FilterOperatorExample.main(null); // Call the main method of the FilterOperatorExample
+        com.workshop.Examples.RxJava.FilterOperatorExample.main(null); // Call the main method of the FilterOperatorExample
 
         System.out.println("\n--- Map Operator Example ---");
-        MapOperatorExample.main(null); // Call the main method of the MapOperatorExample
-        
+        com.workshop.Examples.RxJava.MapOperatorExample.main(null); // Call the main method of the MapOperatorExample
+
         System.out.println("\n--- FlatMap Operator Example ---");
-        FlatMapOperatorExample.main(null); // Call the main method of the FlatMapOperatorExample
+        com.workshop.Examples.RxJava.FlatMapOperatorExample.main(null); // Call the main method of the FlatMapOperatorExample
         
         System.out.println("\n--- Merge Operator Example ---");
-        MergeOperatorExample.main(null); // Call the main method of the MergeOperatorExample
+        com.workshop.Examples.RxJava.MergeOperatorExample.main(null); // Call the main method of the MergeOperatorExample
         
         System.out.println("\n--- Zip Operator Example ---");
-        ZipOperatorExample.main(null); // Call the main method of the ZipOperatorExample
+        com.workshop.Examples.RxJava.ZipOperatorExample.main(null); // Call the main method of the ZipOperatorExample
     }
 
     private static void executeReactorExamples() {
         System.out.println("Executing Reactor examples...");
+
+        System.out.println("\n--- Filter Operator Example ---");
+        com.workshop.Examples.Reactor.FilterOperatorExample.main(null); // Call the main method of the FilterOperatorExample
+
+        System.out.println("\n--- Map Operator Example ---");
+        com.workshop.Examples.Reactor.MapOperatorExample.main(null); // Call the main method of the MapOperatorExample
+
+        System.out.println("\n--- FlatMap Operator Example ---");
+        com.workshop.Examples.Reactor.FlatMapOperatorExample.main(null); // Call the main method of the FlatMapOperatorExample
+
+        System.out.println("\n--- Merge Operator Example ---");
+        com.workshop.Examples.Reactor.MergeOperatorExample.main(null); // Call the main method of the MergeOperatorExample
+
+        System.out.println("\n--- Zip Operator Example ---");
+        com.workshop.Examples.Reactor.ZipOperatorExample.main(null); // Call the main method of the ZipOperatorExample
     }
 
     private static void executeMyCustomExample() {
