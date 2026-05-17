@@ -1,12 +1,12 @@
 package com.workshop;
 
-import com.workshop.Examples.MyCustomExample;
+import com.workshop.Examples.MyCustomExample.SearcherWithDebounce;
 
 public class main {
     public static void main(String[] args) {
         // executeRxJavaExamples(); // Uncomment this line to run RxJava examples
-        executeReactorExamples(); // Uncomment this line to run Reactor examples
-        // executeMyCustomExample(); // Uncomment this line to run my custom example
+        // executeReactorExamples(); // Uncomment this line to run Reactor examples
+        executeMyCustomExample(); // Uncomment this line to run my custom example
     }
 
     private static void executeRxJavaExamples() {
@@ -49,7 +49,7 @@ public class main {
 
     private static void executeMyCustomExample() {
         System.out.println("Executing custom example...");
-        MyCustomExample.run(); // Call the method to run my custom example
+        SearcherWithDebounce.run(); // Call the method to run my custom example
     }
 
 }
