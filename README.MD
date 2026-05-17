@@ -1,322 +1,326 @@
-# Taller sobre Operadores de Programación Reactiva
+# Taller: Operadores de Programación Reactiva
 
-## Objetivo
+Implementación del taller sobre operadores de programación reactiva usando **RxJava 2** y **Reactor**, con un ejemplo propio de buscador con debounce.
 
-El objetivo de este taller es aprender a utilizar al menos cinco operadores de programación reactiva utilizando RxJava o Reactor. Implementaremos ejemplos prácticos que muestran cómo estos operadores transforman y manejan flujos de datos de manera reactiva. Además, los estudiantes crearán su propio ejemplo para aplicar lo aprendido.
+---
 
-## Pre-requisitos
+## Estructura del proyecto
 
-- Conocimientos básicos de Java.
-- Familiaridad con conceptos de programación reactiva.
-- Tener configurado un entorno de desarrollo con RxJava o Reactor.
+```
+.
+├── pom.xml
+├── README.MD
+└── src
+    └── main
+        └── java
+            └── com
+                └── workshop
+                    ├── Examples
+                    │   ├── MyCustomExample
+                    │   │   └── SearcherWithDebounce.java
+                    │   ├── Reactor
+                    │   │   ├── FilterOperatorExample.java
+                    │   │   ├── FlatMapOperatorExample.java
+                    │   │   ├── MapOperatorExample.java
+                    │   │   ├── MergeOperatorExample.java
+                    │   │   └── ZipOperatorExample.java
+                    │   └── RxJava
+                    │       ├── FilterOperatorExample.java
+                    │       ├── FlatMapOperatorExample.java
+                    │       ├── MapOperatorExample.java
+                    │       ├── MergeOperatorExample.java
+                    │       └── ZipOperatorExample.java
+                    └── main.java
+```
 
-## Paso 1: Configuración del Proyecto
+---
 
-### Configuración del `pom.xml` para RxJava
-
-Asegúrate de tener las siguientes dependencias en tu archivo `pom.xml`:
+## Dependencias
 
 ```xml
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <modelVersion>4.0.0</modelVersion>
+<!-- RxJava 2 -->
+<dependency>
+    <groupId>io.reactivex.rxjava2</groupId>
+    <artifactId>rxjava</artifactId>
+    <version>2.2.21</version>
+</dependency>
 
-    <groupId>com.example</groupId>
-    <artifactId>reactive-operators</artifactId>
-    <version>1.0-SNAPSHOT</version>
-
-    <dependencies>
-        <!-- RxJava -->
-        <dependency>
-            <groupId>io.reactivex.rxjava2</groupId>
-            <artifactId>rxjava</artifactId>
-            <version>2.2.21</version>
-        </dependency>
-
-        <!-- Reactor Core -->
-        <dependency>
-            <groupId>io.projectreactor</groupId>
-            <artifactId>reactor-core</artifactId>
-            <version>3.4.11</version>
-        </dependency>
-    </dependencies>
-
-    <build>
-        <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
-                <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
-                </configuration>
-            </plugin>
-        </plugins>
-    </build>
-</project>
+<!-- Reactor Core -->
+<dependency>
+    <groupId>io.projectreactor</groupId>
+    <artifactId>reactor-core</artifactId>
+    <version>3.4.11</version>
+</dependency>
 ```
 
-## Paso 2: Ejemplos de Operadores en RxJava
+---
 
-### 1. `map`
+## Cómo ejecutar
 
-Transforma los elementos emitidos aplicando una función.
+La clase principal `com.workshop.main` contiene tres métodos que pueden activarse según lo que se quiera ejecutar:
 
 ```java
-import io.reactivex.Observable;
-
-public class MapOperatorExample {
-    public static void main(String[] args) {
-        Observable.just(1, 2, 3, 4, 5)
-                .map(item -> item * 2)
-                .subscribe(System.out::println);
-    }
-}
+private static void executeRxJavaExamples()   // Ejemplos con RxJava
+private static void executeReactorExamples()   // Ejemplos con Reactor
+private static void executeMyCustomExample()   // Ejemplo propio (SearcherWithDebounce)
 ```
 
-### 2. `filter`
+Para ejecutar con Maven:
 
-Filtra los elementos emitidos en función de una condición.
+```bash
+mvn exec:java
+```
+
+Para cambiar qué se ejecuta, descomentar el método correspondiente en `main.java`.
+
+---
+
+## Operadores implementados
+
+Se implementaron los cinco operadores requeridos tanto en RxJava como en Reactor.
+
+### `map`
+Transforma cada elemento emitido aplicando una función. En el ejemplo multiplica cada número por 2.
 
 ```java
-import io.reactivex.Observable;
+// RxJava
+Observable.just(1, 2, 3, 4, 5)
+    .map(item -> item * 2)
+    .subscribe(System.out::println);
 
-public class FilterOperatorExample {
-    public static void main(String[] args) {
-        Observable.just(1, 2, 3, 4, 5)
-                .filter(item -> item % 2 == 0)
-                .subscribe(System.out::println);
-    }
-}
+// Reactor
+Flux.just(1, 2, 3, 4, 5)
+    .map(item -> item * 2)
+    .subscribe(System.out::println);
 ```
 
-### 3. `flatMap`
+**Output:**
+```
+2
+4
+6
+8
+10
+```
 
-Transforma cada elemento emitido en un `Observable` y aplana estos `Observables` en una secuencia única.
+---
+
+### `filter`
+Filtra elementos según una condición. En el ejemplo conserva solo los números pares.
 
 ```java
-import io.reactivex.Observable;
+// RxJava
+Observable.just(1, 2, 3, 4, 5)
+    .filter(item -> item % 2 == 0)
+    .subscribe(System.out::println);
 
-public class FlatMapOperatorExample {
-    public static void main(String[] args) {
-        Observable.just(1, 2, 3)
-                .flatMap(item -> Observable.just(item * 10, item * 20))
-                .subscribe(System.out::println);
-    }
-}
+// Reactor
+Flux.just(1, 2, 3, 4, 5)
+    .filter(item -> item % 2 == 0)
+    .subscribe(System.out::println);
 ```
 
-### 4. `merge`
+**Output:**
+```
+2
+4
+```
 
-Combina múltiples `Observables` emitiendo los elementos en el orden en que se producen.
+---
+
+### `flatMap`
+Transforma cada elemento en un nuevo stream y aplana todos los resultados en una secuencia única. El orden de salida puede variar porque los streams internos se ejecutan de forma concurrente.
 
 ```java
-import io.reactivex.Observable;
+// RxJava
+Observable.just(1, 2, 3)
+    .flatMap(item -> Observable.just(item * 10, item * 20))
+    .subscribe(System.out::println);
 
-public class MergeOperatorExample {
-    public static void main(String[] args) {
-        Observable<Integer> observable1 = Observable.just(1, 3, 5);
-        Observable<Integer> observable2 = Observable.just(2, 4, 6);
-
-        Observable.merge(observable1, observable2)
-                .subscribe(System.out::println);
-    }
-}
+// Reactor
+Flux.just(1, 2, 3)
+    .flatMap(item -> Flux.just(item * 10, item * 20))
+    .subscribe(System.out::println);
 ```
 
-### 5. `zip`
+**Output:**
+```
+10
+20
+20
+40
+30
+60
+```
 
-Combina los elementos de múltiples `Observables` emitiéndolos en pares.
+---
+
+### `merge`
+Combina múltiples streams emitiendo los elementos en el orden en que se producen.
 
 ```java
-import io.reactivex.Observable;
+// RxJava
+Observable<Integer> observable1 = Observable.just(1, 3, 5);
+Observable<Integer> observable2 = Observable.just(2, 4, 6);
 
-public class ZipOperatorExample {
-    public static void main(String[] args) {
-        Observable<Integer> observable1 = Observable.just(1, 2, 3);
-        Observable<String> observable2 = Observable.just("A", "B", "C");
+Observable.merge(observable1, observable2)
+    .subscribe(System.out::println);
 
-        Observable.zip(observable1, observable2, (num, letter) -> num + letter)
-                .subscribe(System.out::println);
-    }
-}
+// Reactor
+Flux<Integer> flux1 = Flux.just(1, 3, 5);
+Flux<Integer> flux2 = Flux.just(2, 4, 6);
+
+Flux.merge(flux1, flux2)
+    .subscribe(System.out::println);
 ```
 
-## Paso 3: Ejemplos de Operadores en Reactor
+**Output:**
+```
+1
+3
+5
+2
+4
+6
+```
 
-### 1. `map`
+---
 
-Transforma los elementos emitidos aplicando una función.
+### `zip`
+Combina elementos de múltiples streams emparejándolos por posición.
 
 ```java
-import reactor.core.publisher.Flux;
+// RxJava
+Observable<Integer> observable1 = Observable.just(1, 2, 3);
+Observable<String>  observable2 = Observable.just("A", "B", "C");
 
-public class MapOperatorExample {
-    public static void main(String[] args) {
-        Flux.just(1, 2, 3, 4, 5)
-                .map(item -> item * 2)
-                .subscribe(System.out::println);
-    }
-}
+Observable.zip(observable1, observable2, (num, letter) -> num + letter)
+    .subscribe(System.out::println);
+
+// Reactor
+Flux<Integer> flux1 = Flux.just(1, 2, 3);
+Flux<String>  flux2 = Flux.just("A", "B", "C");
+
+Flux.zip(flux1, flux2, (num, letter) -> num + letter)
+    .subscribe(System.out::println);
 ```
 
-### 2. `filter`
+**Output:**
+```
+1A
+2B
+3C
+```
 
-Filtra los elementos emitidos en función de una condición.
+---
+
+## Ejemplo propio: Buscador con Debounce
+
+**Clase:** `com.workshop.Examples.MyCustomExample.SearcherWithDebounce`
+
+### Descripción
+
+Simula un buscador reactivo que lee consultas desde la consola y aplica un pipeline de operadores para procesar la entrada de forma eficiente, evitando búsquedas innecesarias.
+
+### Operadores utilizados
+
+| Operador | Propósito en el ejemplo |
+|---|---|
+| `subscribeOn(Schedulers.io())` | Corre la lectura de consola en un hilo separado para no bloquear |
+| `debounce(300ms)` | Espera 300ms de silencio antes de procesar, evita buscar letra por letra |
+| `distinctUntilChanged()` | Ignora si el usuario envía la misma consulta dos veces seguidas |
+| `map(String::trim)` | Limpia espacios al inicio y al final de la entrada |
+| `filter(!isEmpty)` | Descarta entradas vacías |
+| `map(String::toLowerCase)` | Normaliza la consulta a minúsculas |
+| `switchMap(buscar)` | Cancela la búsqueda anterior si llega una nueva consulta |
+| `observeOn(Schedulers.single())` | Imprime el resultado en el hilo principal |
+
+### Implementación
 
 ```java
-import reactor.core.publisher.Flux;
-
-public class FilterOperatorExample {
-    public static void main(String[] args) {
-        Flux.just(1, 2, 3, 4, 5)
-                .filter(item -> item % 2 == 0)
-                .subscribe(System.out::println);
+Observable<String> entradaConsola = Observable.create(emitter -> {
+    Scanner scanner = new Scanner(System.in);
+    while (!emitter.isDisposed()) {
+        if (scanner.hasNextLine()) {
+            emitter.onNext(scanner.nextLine());
+        }
     }
-}
+});
+
+entradaConsola
+    .subscribeOn(Schedulers.io())
+    .debounce(300, TimeUnit.MILLISECONDS)
+    .distinctUntilChanged()
+    .map(query -> query.trim())
+    .filter(query -> !query.isEmpty())
+    .map(String::toLowerCase)
+    .switchMap(query -> buscar(query))
+    .observeOn(Schedulers.single())
+    .subscribe(
+        resultado -> System.out.println("Resultado: " + resultado + "\n"),
+        error     -> System.out.println("Error: " + error.getMessage() + "\n")
+    );
 ```
 
-### 3. `flatMap`
-
-Transforma cada elemento emitido en un `Publisher` y aplana estos `Publishers` en una secuencia única.
+El método `buscar()` simula una consulta con latencia de red:
 
 ```java
-import reactor.core.publisher.Flux;
-
-public class FlatMapOperatorExample {
-    public static void main(String[] args) {
-        Flux.just(1, 2, 3)
-                .flatMap(item -> Flux.just(item * 10, item * 20))
-                .subscribe(System.out::println);
-    }
+static Observable<String> buscar(String query) {
+    return Observable.fromCallable(() -> {
+        Thread.sleep(200); // simula latencia
+        return "Resultados para: " + query;
+    }).subscribeOn(Schedulers.io());
 }
 ```
 
-### 4. `merge`
+### Flujo del pipeline
 
-Combina múltiples `Publishers` emitiendo los elementos en el orden en que se producen.
-
-```java
-import reactor.core.publisher.Flux;
-
-public class MergeOperatorExample {
-    public static void main(String[] args) {
-        Flux<Integer> flux1 = Flux.just(1, 3, 5);
-        Flux<Integer> flux2 = Flux.just(2, 4, 6);
-
-        Flux.merge(flux1, flux2)
-                .subscribe(System.out::println);
-    }
-}
+```
+Consola (bloqueante)
+    │
+    subscribeOn(io)           ← hilo separado para no bloquear
+    │
+    debounce(300ms)           ← espera que el usuario termine de escribir
+    │
+    distinctUntilChanged()    ← ignora consultas repetidas consecutivas
+    │
+    map(trim)                 ← limpia espacios
+    │
+    filter(!isEmpty)          ← descarta entradas vacías
+    │
+    map(toLowerCase)          ← normaliza a minúsculas
+    │
+    switchMap(buscar)         ← cancela búsqueda anterior, lanza nueva
+    │
+    observeOn(single)         ← vuelve al hilo principal
+    │
+    subscribe                 ← imprime el resultado
 ```
 
-### 5. `zip`
+### Output de ejemplo
 
-Combina los elementos de múltiples `Publishers` emitiéndolos en pares.
+```
+Running custom example...
 
-```java
-import reactor.core.publisher.Flux;
+Escribe una consulta (presiona Enter para enviar):
 
-public class ZipOperatorExample {
-    public static void main(String[] args) {
-        Flux<Integer> flux1 = Flux.just(1, 2, 3);
-        Flux<String> flux2 = Flux.just("A", "B", "C");
+Pokemon
+Resultado: Resultados para: pokemon
 
-        Flux.zip(flux1, flux2, (num, letter) -> num + letter)
-                .subscribe(System.out::println);
-    }
-}
+Pokemon
+Pokemons
+Resultado: Resultados para: pokemons
+
+ Pokemon   
+Resultado: Resultados para: pokemon
+
+Pokemon
+Pokemon
+Resultado: Resultados para: pokemon
 ```
 
-## Paso 4: Crear un Ejemplo Propio
-
-**Instrucciones para los Estudiantes:**
-
-1. **Definir un Caso de Uso:**
-   - Piensa en un escenario donde la programación reactiva pueda ser útil. Por ejemplo, procesamiento de datos, integración con APIs externas, manipulación de streams de datos en tiempo real, etc.
-2. **Seleccionar Operadores:**
-   - Elige al menos cinco operadores que consideres adecuados para tu caso de uso. Puedes usar los operadores que hemos visto (`map`, `filter`, `flatMap`, `merge`, `zip`) u otros operadores disponibles en RxJava o Reactor.
-3. **Implementar el Ejemplo:**
-   - Implementa tu ejemplo en Java usando RxJava o Reactor.
-   - Asegúrate de comentar tu código para explicar qué hace cada parte y cómo los operadores están siendo utilizados.
-4. **Probar y Depurar:**
-   - Ejecuta tu código y verifica que funcione como esperas. Asegúrate de manejar cualquier posible error.
-5. **Compartir y Discutir:**
-   - Comparte tu código con los demás estudiantes del taller. Discutan sobre las diferentes implementaciones y enfoques utilizados.
-
-**Ejemplo de Código para los Estudiantes:**
-
-Aquí tienes un ejemplo sencillo para inspirarte. Supongamos que queremos procesar una lista de pedidos y calcular el total de ventas para productos específicos.
-
-```java
-import io.reactivex.Observable;
-
-import java.util.Arrays;
-import java.util.List;
-
-class Order {
-    private final String product;
-    private final int quantity;
-    private final double price;
-
-    public Order(String product, int quantity, double price) {
-        this.product = product;
-        this.quantity = quantity;
-        this.price = price;
-    }
-
-    public String getProduct() {
-        return product;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-}
-
-public class CustomExample {
-    public static void main(String[] args) {
-        List<Order> orders = Arrays.asList(
-                new Order("Product A", 2, 50.0),
-                new Order("Product B", 1, 30.0),
-                new Order("Product A", 1, 50.0),
-                new Order("Product C", 3, 20.0)
-        );
-
-       
-
- Observable.fromIterable(orders)
-                .filter(order -> "Product A".equals(order.getProduct())) // Filtrar por Producto A
-                .map(order -> order.getQuantity() * order.getPrice()) // Calcular el total por pedido
-                .reduce(Double::sum) // Calcular el total de ventas para Producto A
-                .subscribe(total -> System.out.println("Total sales for Product A: " + total));
-    }
-}
-```
-
-## Paso 5: Resumen y Conclusión
-
-### Resumen del Taller
-
-- Aprendimos a utilizar cinco operadores fundamentales en programación reactiva: `map`, `filter`, `flatMap`, `merge`, y `zip`.
-- Implementamos ejemplos prácticos en RxJava y Reactor para entender cómo transformar y manejar flujos de datos de manera reactiva.
-- Los estudiantes crearon sus propios ejemplos para aplicar lo aprendido.
-
-### Conclusión
-
-La programación reactiva es una poderosa herramienta para manejar flujos de datos asíncronos y event-driven. Los operadores que hemos explorado son solo una muestra de las capacidades de RxJava y Reactor. Continuar explorando y practicando con estos y otros operadores te permitirá construir aplicaciones reactivas más robustas y eficientes.
-
-## Ejecución del Taller
-
-1. Configura tu entorno de desarrollo con las dependencias necesarias.
-2. Implementa y ejecuta cada ejemplo de operador en RxJava y Reactor.
-3. Crea y comparte tu propio ejemplo utilizando los operadores aprendidos.
-4. Experimenta con otros operadores y casos de uso para profundizar en tu comprensión de la programación reactiva.
-
-Este taller proporciona una base sólida para comenzar a trabajar con operadores en programación reactiva y fomenta la creación de ejemplos propios para reforzar el aprendizaje.
+Comportamientos observados:
+- Escribir `Pokemon` produce `pokemon` (normalización a minúsculas).
+- Escribir `Pokemon` seguido de `Pokemons` rápidamente solo ejecuta la búsqueda de `pokemons` (debounce + switchMap cancelando la anterior).
+- Escribir ` Pokemon   ` con espacios produce `pokemon` (trim + toLowerCase).
+- Enviar `Pokemon` dos veces seguidas solo dispara una búsqueda (distinctUntilChanged).
